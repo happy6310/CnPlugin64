@@ -1,0 +1,125 @@
+object FrmSaveScript: TFrmSaveScript
+  Left = 300
+  Height = 280
+  Top = 200
+  Width = 480
+  Caption = 'CnPlugin64 - Save To SQLite'
+  ClientHeight = 280
+  ClientWidth = 480
+  Position = poScreenCenter
+  LCLVersion = '2.2.4.0'
+  Font.Name = 'Tahoma'
+  Font.Height = -11
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Style = []
+  Font.Pitch = fpVariable
+  Font.Quality = fqDefault
+  OnCreate = FormCreate
+  object lblName: TLabel
+    Left = 16
+    Height = 16
+    Top = 12
+    Width = 40
+    AutoSize = True
+    Caption = 'Name:'
+    ParentColor = False
+  end
+  object edName: TEdit
+    Left = 72
+    Height = 24
+    Top = 8
+    Width = 390
+    TabOrder = 0
+  end
+  object lblComment: TLabel
+    Left = 16
+    Height = 16
+    Top = 44
+    Width = 60
+    AutoSize = True
+    Caption = 'Comment:'
+    ParentColor = False
+  end
+  object edComment: TEdit
+    Left = 90
+    Height = 24
+    Top = 40
+    Width = 372
+    TabOrder = 1
+  end
+  object lblDb: TLabel
+    Left = 16
+    Height = 16
+    Top = 76
+    Width = 56
+    AutoSize = True
+    Caption = 'Database:'
+    ParentColor = False
+  end
+  object edDbName: TEdit
+    Left = 80
+    Height = 24
+    Top = 72
+    Width = 180
+    TabOrder = 2
+  end
+  object lblUser: TLabel
+    Left = 16
+    Height = 16
+    Top = 108
+    Width = 36
+    AutoSize = True
+    Caption = 'User:'
+    ParentColor = False
+  end
+  object edUserName: TEdit
+    Left = 60
+    Height = 24
+    Top = 104
+    Width = 180
+    TabOrder = 3
+  end
+  object lblType: TLabel
+    Left = 16
+    Height = 16
+    Top = 140
+    Width = 70
+    AutoSize = True
+    Caption = 'WindowType:'
+    ParentColor = False
+  end
+  object cbWindowType: TComboBox
+    Left = 96
+    Height = 24
+    Top = 136
+    Width = 180
+    Items.Strings = (
+      '0 - Program'
+      '1 - Test'
+      '2 - Command'
+      '3 - SQL Window'
+      '4 - Report')
+    Style = csDropDownList
+    TabOrder = 4
+  end
+  object btnSave: TBitBtn
+    Left = 270
+    Height = 32
+    Top = 210
+    Width = 92
+    Caption = 'Save'
+    TabOrder = 5
+    OnClick = btnSaveClick
+  end
+  object btnCancel: TBitBtn
+    Left = 370
+    Height = 32
+    Top = 210
+    Width = 92
+    Kind = bkCancel
+    ModalResult = 2
+    Caption = 'Cancel'
+    TabOrder = 6
+  end
+end

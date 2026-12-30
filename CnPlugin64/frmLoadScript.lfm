@@ -1,0 +1,110 @@
+object FrmLoadScript: TFrmLoadScript
+  Left = 200
+  Height = 480
+  Top = 150
+  Width = 700
+  Caption = 'CnPlugin64 - Load From SQLite'
+  ClientHeight = 480
+  ClientWidth = 700
+  Position = poScreenCenter
+  LCLVersion = '2.2.4.0'
+  Font.Name = 'Tahoma'
+  Font.Height = -11
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Style = []
+  Font.Pitch = fpVariable
+  Font.Quality = fqDefault
+  OnCreate = FormCreate
+  object lblFilter: TLabel
+    Left = 16
+    Height = 16
+    Top = 12
+    Width = 40
+    AutoSize = True
+    Caption = 'Filter:'
+    ParentColor = False
+  end
+  object cbOnlyCurrentUser: TCheckBox
+    Left = 64
+    Height = 20
+    Top = 10
+    Width = 280
+    AutoSize = True
+    Caption = 'Only show current user scripts'
+    TabOrder = 0
+    OnChange = cbOnlyCurrentUserChange
+  end
+  object cbOnlyCurrentDb: TCheckBox
+    Left = 360
+    Height = 20
+    Top = 10
+    Width = 300
+    AutoSize = True
+    Caption = 'Only show current database scripts'
+    TabOrder = 1
+    OnChange = cbOnlyCurrentUserChange
+  end
+  object lvScripts: TListView
+    Left = 16
+    Height = 380
+    Top = 40
+    Width = 668
+    Columns = <
+      item
+        Caption = 'ID'
+        Width = 60
+      end
+      item
+        Caption = 'Name'
+        Width = 200
+      end
+      item
+        Caption = 'Comment'
+        Width = 200
+      end
+      item
+        Caption = 'DbName'
+        Width = 100
+      end
+      item
+        Caption = 'UserName'
+        Width = 80
+      end
+      item
+        Caption = 'CreateTime'
+        Width = 120
+      end>
+    RowSelect = True
+    TabOrder = 2
+    ViewStyle = vsReport
+  end
+  object btnLoad: TBitBtn
+    Left = 380
+    Height = 32
+    Top = 440
+    Width = 100
+    Caption = 'Load'
+    TabOrder = 3
+    OnClick = btnLoadClick
+  end
+  object btnDelete: TBitBtn
+    Left = 490
+    Height = 32
+    Top = 440
+    Width = 100
+    Caption = 'Delete'
+    TabOrder = 4
+    OnClick = btnDeleteClick
+  end
+  object btnClose: TBitBtn
+    Left = 598
+    Height = 32
+    Top = 440
+    Width = 84
+    Kind = bkCancel
+    ModalResult = 2
+    Caption = 'Close'
+    TabOrder = 5
+  end
+end
