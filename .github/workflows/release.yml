@@ -1,0 +1,16 @@
+name: Publish Windows package
+on:
+  push:
+    tags: ['v1.0.1']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish release and ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v1.0.1 releases/CnPlugin64-1.0.1-win64.zip --verify-tag --title "CnPlugin64 1.0.1" --notes "Windows x64 版本为 11 个插件命令启用专用图标。退出 PL/SQL Developer 后，将 ZIP 解压到 PlugIns 目录。已有安装请保留个人 INI 配置。[完整说明与截图](https://github.com/happy6310/CnPlugin64/blob/v1.0.1/docs/release-1.0.1.md)"

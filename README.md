@@ -4,7 +4,7 @@
 
 ## 下载与安装
 
-从 [releases](releases/) 下载 `CnPlugin64-1.0.0-win64.zip`。将压缩包直接解压到 PL/SQL Developer 安装目录下的 `PlugIns` 文件夹。解压后目录如下。
+下载 [CnPlugin64 1.0.1 Windows x64 安装包](https://github.com/happy6310/CnPlugin64/raw/v1.0.1/releases/CnPlugin64-1.0.1-win64.zip)。将压缩包直接解压到 PL/SQL Developer 安装目录下的 `PlugIns` 文件夹。解压后目录如下。
 
 ```text
 PlugIns/
@@ -20,6 +20,8 @@ PlugIns/
 ## 界面与使用
 
 插件菜单提供注释、取消注释、重连、批量添加引号、建表注释、脚本收藏、只读切换和查找等操作。
+
+1.0.1 为 11 个命令注册了专用图标。下图来自 Windows 实际运行界面。详见[版本说明](docs/release-1.0.1.md)。
 
 ![插件菜单](docs/images/menu.png)
 
@@ -52,7 +54,7 @@ FPC_TOOLCHAIN=/path/to/fpc-toolchain ./CnPlugin64/build.sh release
 构建成功后生成 `CnPlugin64/CnPlugin64.dll`。在类 Unix 环境中，使用以下命令把最新 DLL 和资源打包到 `releases/`。需要安装 `zip`。
 
 ```bash
-bash scripts/package.sh 1.0.0
+bash scripts/package.sh 1.0.1
 ```
 
 ## 兼容性

@@ -157,6 +157,7 @@ var
   IDE_GetConnectAs:      TIDE_GetConnectAs;
   IDE_SetConnectionAs:   TIDE_SetConnectionAs;
   IDE_SetSelectedText:   TIDE_SetSelectedText;
+  IDE_CreateToolButton: procedure(ID, Index: Integer; Name, BitmapFile: PChar; BitmapHandle: PtrUInt); cdecl;
   IDE_CreatePopupItem:   TIDE_CreatePopupItem;
   IDE_GetPopupObject:    TIDE_GetPopupObject;
   IDE_SetConnection:     TIDE_SetConnection;   { index 95, may be nil on some versions }
@@ -261,6 +262,7 @@ begin
     95: SetCb(IDE_SetConnection,     Addr);
     97: SetCb(IDE_GetConnectAs,      Addr);
     98: SetCb(IDE_SetConnectionAs,   Addr);
+   150: SetCb(IDE_CreateToolButton,  Addr);
    155: SetCb(IDE_SetSelectedText,   Addr);
     69: SetCb(IDE_CreatePopupItem,   Addr);
     74: SetCb(IDE_GetPopupObject,   Addr);

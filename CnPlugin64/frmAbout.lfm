@@ -35,7 +35,7 @@ object FrmAbout: TFrmAbout
     Alignment = taCenter
     AutoSize = False
     ParentColor = False
-    Caption = 'v1.0 (64-bit, Free Pascal rebuild)'
+    Caption = 'v1.0.1 (64-bit, Free Pascal rebuild)'
   end
   object lblAuthor: TLabel
     Left = 16

@@ -66,7 +66,7 @@ uses
   Dialogs;
 
 const
-  PLUGIN_DESC = 'CnPlugin64 v1.0 (64-bit, Free Pascal rebuild)';
+  PLUGIN_DESC = 'CnPlugin64 v1.0.1 (64-bit, Free Pascal rebuild)';
 
 var
   GDescription: AnsiString;
@@ -262,10 +262,33 @@ begin
     GMenuEnabled[i] := False;
 end;
 
+procedure RegisterToolButtons;
+const
+  Icons: array[MI_SEPARATOR1..MI_ABOUT] of string = (
+    '', 'Preferences', '', 'Comment', 'Uncomment', 'ReConnect', 'ExPaste',
+    'ExCreate', 'LoadMDB', 'SaveMDB', 'SaveAsMDB', '', 'ReadOnly', 'FindAll', '');
+var
+  Index: Integer;
+  Path, Caption: AnsiString;
+begin
+  if not Assigned(IDE_CreateToolButton) then Exit;
+  for Index := Low(Icons) to High(Icons) do
+  begin
+    if Icons[Index] = '' then Continue;
+    Path := ExtractFilePath(GetModuleName(HInstance)) + 'CnPlugin64\' + Icons[Index] + '.bmp';
+    if not FileExists(Path) then Continue;
+    Caption := StrPas(CreateMenuItem(Index));
+    Delete(Caption, 1, LastDelimiter('/', Caption));
+    Caption := StringReplace(Trim(Caption), '&', '', [rfReplaceAll]);
+    IDE_CreateToolButton(GPlugInID, Index, PChar(Caption), PChar(Path), 0);
+  end;
+end;
+
 procedure OnActivate; cdecl;
 begin
   { Callbacks are now registered; safe to call SYS_RootDir / IDE_Connected. }
   LoadConfig;
+  RegisterToolButtons;
   SetMenuState(MI_PREFERENCES,   True);
   SetMenuState(MI_COMMENT,       True);
   SetMenuState(MI_UNCOMMENT,     True);
@@ -310,7 +333,7 @@ end;
 
 function About: PChar; cdecl;
 begin
-  Result := 'CnPlugin64 v1.0' + #13#10 +
+  Result := 'CnPlugin64 v1.0.1' + #13#10 +
             '64-bit Free Pascal rebuild of CnPlugin v1.5.107' + #13#10 +
             'Original by Marc Wang. Reimplemented for PL/SQL Developer x64.';
 end;

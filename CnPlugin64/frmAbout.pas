@@ -57,7 +57,7 @@ begin
 
   Caption := 'About CnPlugin64';
   lblTitle.Caption := 'CnPlugin64';
-  lblVersion.Caption := 'v1.0 (64-bit, Free Pascal rebuild)';
+  lblVersion.Caption := 'v1.0.1 (64-bit, Free Pascal rebuild)';
   lblAuthor.Caption := 'Original CnPlugin v1.5.107 by Marc Wang';
   lblNote.Caption :=
     '64-bit Free Pascal reimplementation for PL/SQL Developer x64.' + #13#10 +
